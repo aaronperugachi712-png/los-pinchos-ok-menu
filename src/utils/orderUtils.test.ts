@@ -32,14 +32,14 @@ test('updated photo prices are accurately reflected in MENU_ITEMS', () => {
   assert.equal(priceById['choclo-cocinado'], 1.5);
 });
 
-test('resolveUnitPrice handles 1/2 porción ($1.25) vs porción completa', () => {
-  const papasFritas = MENU_ITEMS.find((i) => i.id === 'porcion-papas-fritas')!;
-  assert.equal(resolveUnitPrice(papasFritas, 'completa'), 2.0);
-  assert.equal(resolveUnitPrice(papasFritas, 'media'), 1.25);
-
-  const arroz = MENU_ITEMS.find((i) => i.id === 'porcion-arroz')!;
-  assert.equal(resolveUnitPrice(arroz, 'completa'), 1.75);
-  assert.equal(resolveUnitPrice(arroz, 'media'), 1.25);
+test('resolveUnitPrice handles 1/2 porción ($1.25) vs porción completa ($2.00)', () => {
+  const porciones = MENU_ITEMS.filter((i) => i.category === 'porciones');
+  assert.equal(porciones.length, 5);
+  for (const item of porciones) {
+    assert.equal(item.price, 2.0);
+    assert.equal(resolveUnitPrice(item, 'completa'), 2.0);
+    assert.equal(resolveUnitPrice(item, 'media'), 1.25);
+  }
 });
 
 test('filterMenuItems filters by category and search query', () => {
