@@ -1,0 +1,8 @@
+{
+  "name": "Los Pinchos Ok — Menú Digital",
+  "description": "Menú digital interactivo de Los Pinchos Ok en Otavalo: pinchos, hamburguesas, pollo a la parrilla, carnes, porciones y pedidos por WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
